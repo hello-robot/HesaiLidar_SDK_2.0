@@ -59,6 +59,10 @@ int main(int argc, char *argv[])
   sample.lidar_ptr_->ptc_client_->SetReturnMode(1); // 1 -> "Strongest" only. Should yield around 115200 points per frame.
   printf("Set return mode to strongest\n");
 
+  //Set destination (point cloud + IMU) ip to broadcast and port to 2368
+  sample.lidar_ptr_->ptc_client_->SetDesIpandPort("255.255.255.255", 2368, 0); // destination ip, data port, GNSS port (0 means invalid)
+  printf("Set destination to 255.255.255.255:2368\n");
+
   printf("Done. Exiting...\n");
   return 0;
 }
